@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jornada da Segurança e Saúde no Trabalho — CIPAA</title>
+<style>
+  :root{
+    --bg:#f7f7f7;
+    --fg:#1f2937;
+    --muted:#6b7280;
+    --accent:#800020; /* cor da plataforma */
+    --card:#ffffff;
+    --ok:#16a34a;
+    --err:#dc2626;
+    --shadow:0 8px 28px rgba(0,0,0,.12);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0; font:16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji","Segoe UI Emoji"; background:var(--bg); color:var(--fg)}
+  header{background:var(--accent); color:#fff; text-align:center; padding:1.2rem}
+  h1{margin:.2rem 0}
+  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding:.6rem;background:#eee;position:sticky;top:0;z-index:100}
+  nav button{all:unset;cursor:pointer;padding:.55rem 1rem;border-radius:10px;background:#fff;box-shadow:var(--shadow);font-weight:700}
+  nav button.active{background:var(--accent);color:#fff}
+  main{padding:1rem;max-width:1200px;margin:0 auto}
+  section{display:none;animation:fade .25s ease}
+  section.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .grid{display:grid;gap:1rem}
+  .grid-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .card{background:var(--card);padding:1rem;border-radius:var(--radius);box-shadow:var(--shadow);margin:.8rem 0}
+  .btn{all:unset;cursor:pointer;padding:.6rem 1rem;border-radius:12px;background:var(--accent);color:#fff;display:inline-block;margin:.4rem 0;font-weight:700}
+  .btn.secondary{background:#111827;color:#fff}
+  .btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+  .quiz-options label{display:block;margin:.3rem 0;cursor:pointer}
+  .feedback{margin-top:.6rem;font-weight:700}
+  .feedback.ok{color:var(--ok)}
+  .feedback.err{color:var(--err)}
+  .risk-list label{display:block;margin:.3rem 0;cursor:pointer}
+  .avatar-stage{background:#f1f5f9;min-height:280px;display:grid;place-items:center;border-radius:12px;box-shadow:var(--shadow);margin-bottom:1rem;font-size:4rem}
+  .epi-list button{all:unset;cursor:pointer;display:inline-block;padding:.4rem .6rem;margin:.25rem;background:#e5e7eb;border-radius:999px}
+  .epi-list button.selected{background:var(--accent);color:#fff}
+  .kpi{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+  .kpi .pill{background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:.35rem .7rem}
+  .progress{height:12px;background:#e5e7eb;border-radius:999px;overflow:hidden}
+  .progress > span{display:block;height:100%;background:var(--accent)}
+  table{width:100%;border-collapse:separate;border-spacing:0 8px}
+  th,td{padding:.6rem .8rem;vertical-align:top}
+  thead th{background:#111827;color:#fff;border-top-left-radius:8px;border-top-right-radius:8px}
+  tbody td{background:#fff}
+  tbody tr td:first-child{border-top-left-radius:8px;border-bottom-left-radius:8px;font-weight:700}
+  tbody tr td:last-child{border-top-right-radius:8px;border-bottom-right-radius:8px}
+  .muted{color:var(--muted)}
+  footer{text-align:center;padding:1rem;color:var(--muted)}
+  /* Acessibilidade */
+  body.contraste{filter:contrast(150%)}
+  body.dislexia{font-family:'OpenDyslexic',sans-serif}
+  .acess{position:fixed;top:10px;right:10px;display:flex;flex-direction:column;gap:.3rem;z-index:200}
+  .acess button{all:unset;padding:.4rem .6rem;background:#fff;border-radius:6px;box-shadow:var(--shadow);cursor:pointer;font-size:.9rem}
+  a{color:#111827}
+  a.btnlink{display:inline-flex;align-items:center;gap:.4rem}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/open-dyslexic.css">
+</head>
+<body>
+<header>
+  <h1>Jornada de Segurança e Saúde no Trabalho</h1>
+</header>
+<div class="acess">
+  <button id="btnFonte+">A+</button>
+  <button id="btnFonte-">A-</button>
+  <button id="btnDislexia">Dislexia</button>
+  <button id="btnContraste">Contraste</button>
+  <select id="vozSelect"></select>
+  <button id="btnLer">Ler seção</button>
+</div>
+<nav>
+  <button data-sec="intro" class="active">Início</button>
+  <button data-sec="glossario">Glossário</button>
+  <button data-sec="riscos">Riscos</button>
+  <button data-sec="evolucao">Evolução</button>
+  <button data-sec="nrs">NRs</button>
+  <button data-sec="saude">Saúde mental</button>
+  <button data-sec="avatares">Personagens</button>
+  <button data-sec="cenarios">Cenários</button>
+  <button data-sec="quiz">Quiz</button>
+  <button data-sec="painel">Painel</button>
+  <button data-sec="cert">Certificado</button>
+</nav>
+<main>
+  <section id="intro" class="active">
+    <div class="card">
+      <h2>Bem-vindo(a)!</h2>
+      <p>Esta jornada integra conceitos de Segurança e Saúde no Trabalho (SST), a nova <strong>CIPAA</strong>, normas regulamentadoras, saúde mental no trabalho e práticas de prevenção. Explore as abas no topo, realize atividades e acompanhe seu progresso no <em>Painel</em>.</p>
+      <div class="kpi">
+        <span class="pill">Status atual: <strong id="statusTxt">Iniciante</strong></span>
+        <span class="pill">Pontuação: <strong id="ptsTop">0</strong></span>
+        <span class="pill">Nível: <strong id="nivelTop">1</strong></span>
+      </div>
+      <div class="progress" aria-label="Progresso geral"><span id="barTop" style="width:0%"></span></div>
+      <button class="btn ghost" id="resetBtnTop">Reiniciar experiência</button>
+    </div>
+  </section>
+
+  <section id="glossario">
+    <div class="card">
+      <h2>Glossário — termos essenciais (CIPAA e SST)</h2>
+      <p class="muted">Conceitos concisos e atualizados para consulta rápida.</p>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>CIPAA</h3>
+          <p><strong>Comissão Interna de Prevenção de Acidentes e de Assédio</strong>. Evolução da antiga CIPA, incorporando a prevenção e combate a <em>assédio moral</em> e <em>assédio sexual</em>, além da promoção de ambientes de trabalho seguros, saudáveis e respeitosos.</p>
+        </div>
+        <div class="card">
+          <h3>Assédio moral</h3>
+          <p>Condutas repetitivas que humilham, constrangem, isolam ou desqualificam a pessoa trabalhadora, afetando sua dignidade e saúde.</p>
+        </div>
+        <div class="card">
+          <h3>Assédio sexual</h3>
+          <p>Conduta de conotação sexual <em>não desejada</em>, por palavras, gestos ou atos, que causa constrangimento, ameaça ou condiciona oportunidades.</p>
+        </div>
+        <div class="card">
+          <h3>Canal de denúncias</h3>
+          <p>Mecanismo <em>seguro, confidencial e acessível</em> para comunicação de casos de violência, assédio e discriminação, com proteção contra retaliações.</p>
+        </div>
+        <div class="card">
+          <h3>GRO / PGR</h3>
+          <p><strong>Gerenciamento de Riscos Ocupacionais</strong> e <strong>Programa de Gerenciamento de Riscos</strong>: processos para identificar perigos, avaliar, controlar e monitorar riscos (incluindo psicossociais).</p>
+        </div>
+        <div class="card">
+          <h3>EPI</h3>
+          <p><strong>Equipamento de Proteção Individual</strong>: dispositivos de uso individual para mitigação de riscos, com CA válido, treinamento e manutenção adequados.</p>
+        </div>
+        <div class="card">
+          <h3>Perigo × Risco</h3>
+          <p><strong>Perigo</strong>: fonte com potencial de causar dano. <strong>Risco</strong>: combinação da probabilidade e severidade do dano decorrente da exposição ao perigo.</p>
+        </div>
+        <div class="card">
+          <h3>Riscos psicossociais</h3>
+          <p>Fatores organizacionais e relacionais (carga de trabalho, autonomia, suporte, violência/assédio, jornadas) capazes de afetar a saúde mental.</p>
+        </div>
+      </div>
+      <p class="muted">Outros termos úteis: APR/Permissão de Trabalho, Bloqueio e Etiquetagem (LOTO), Hierarquia de Controles, Investigação de Incidentes, Cultura de Segurança.</p>
+    </div>
+  </section>
+
+  <section id="riscos">
+    <div class="card">
+      <h2>Tabela de riscos ocupacionais — conceitos e exemplos situacionais</h2>
+      <table aria-label="Tabela de riscos">
+        <thead><tr><th>Categoria</th><th>Conceito</th><th>Exemplos situacionais</th><th>Controles recomendados</th></tr></thead>
+        <tbody>
+          <tr><td>Físicos</td><td>Agentes como ruído, vibração, calor, frio, radiações, pressões anormais.</td><td>Martelete pneumático em obra; câmara fria; fornos; sala de compressores.</td><td>Enclausuramento; manutenção; EPI: protetor auricular, luvas térmicas; monitoramento.</td></tr>
+          <tr><td>Químicos</td><td>Substâncias em poeiras, fumos, névoas, gases, vapores, líquidos.</td><td>Pintura com solventes; limpeza com hipoclorito; soldagem gerando fumos metálicos.</td><td>Substituição de produtos; ventilação/exaustão; fichas FISPQ; respiradores adequados (CA válido).</td></tr>
+          <tr><td>Biológicos</td><td>Microrganismos e materiais biológicos potencialmente infecciosos.</td><td>Coleta de resíduos perfurocortantes; assistência a pacientes; limpeza de banheiros públicos.</td><td>Vacinação; protocolos; luvas, avental, máscaras; descarte correto.</td></tr>
+          <tr><td>Ergonômicos</td><td>Aspectos do trabalho que afetam exigências biomecânicas e cognitivas.</td><td>Elevação manual de carga; trabalho sentado prolongado; metas inalcançáveis.</td><td>Redesenho do posto; pausas; rodízio; mobiliário regulável; gestão de demanda.</td></tr>
+          <tr><td>De acidente (mecânicos)</td><td>Condições com potencial de incidentes súbitos.</td><td>Proteção de máquinas ausente; quedas em altura; eletricidade exposta; áreas sem sinalização.</td><td>Engenharia (barreiras/grades); LOTO; PT; ordem e limpeza; capacitação; EPI (cinto, capacete).</td></tr>
+          <tr><td>Psicossociais</td><td>Organização/gestão do trabalho que pode afetar a saúde mental.</td><td>Assédio moral/sexual; violência; sobrecarga; baixa autonomia; conflitos de papel; jornadas extensas.</td><td>Políticas claras; CIPAA atuante; gestão saudável; canais de apoio; intervenções organizacionais; suporte psicossocial.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="evolucao">
+    <div class="card">
+      <h2>Evolução da visão de segurança no trabalho</h2>
+      <table aria-label="Evolução histórica">
+        <thead><tr><th>Período/Abordagem</th><th>Como via os acidentes</th><th>Foco de atuação</th><th>Limitações</th></tr></thead>
+        <tbody>
+          <tr><td>Reativa/culpa do trabalhador</td><td>Erro humano individual</td><td>Punição e disciplina</td><td>Ignora sistema/organização e incentiva subnotificação</td></tr>
+          <tr><td>Controle técnico</td><td>Falhas de equipamento e condições inseguras</td><td>Engenharia de proteções; EPIs</td><td>Menor atenção a fatores humanos e organizacionais</td></tr>
+          <tr><td>Sistema de gestão</td><td>Falhas múltiplas em cadeia</td><td>Procedimentos; indicadores; auditorias</td><td>Risco de burocratização sem efetividade</td></tr>
+          <tr><td>Cultura de segurança</td><td>Valores e comportamentos coletivos</td><td>Liderança; participação; aprendizado</td><td>Demanda tempo; pode virar slogan sem prática</td></tr>
+          <tr><td>Visão integrada (SST + ESG)</td><td>Riscos físicos, químicos, biológicos, ergonômicos e psicossociais</td><td>GRO/PGR; CIPAA; saúde mental; diversidade e respeito</td><td>Requer integração real entre áreas e dados</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="nrs">
+    <div class="card">
+      <h2>NRs — conceitos e principais pontos</h2>
+      <p class="muted">Links para acesso na íntegra no portal do governo (seção de Normas Regulamentadoras em SST).</p>
+      <ul>
+        <li><strong>NR 01 — Disposições Gerais e Gerenciamento de Riscos</strong>: estabelece o GRO e o PGR, incluindo avaliação de riscos <em>psicossociais</em>. <a class="btnlink" target="_blank" href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao/seguranca-e-saude-no-trabalho/normas-regulamentadoras">Acesse as NRs</a></li>
+        <li><strong>NR 05 — CIPAA</strong>: composição, atribuições, estabilidade, prevenção e combate ao <em>assédio</em>, campanhas e investigação de incidentes.</li>
+        <li><strong>NR 06 — EPI</strong>: obrigações do empregador e empregado, CA, treinamento, higienização, substituição.</li>
+        <li><strong>NR 07 — PCMSO</strong>: monitoramento da saúde, exames e ações de prevenção alinhadas ao PGR.</li>
+        <li><strong>NR 09 — Exposições a agentes</strong>: avaliação e controle de agentes físicos, químicos e biológicos, integração ao PGR.</li>
+        <li><strong>NR 10 — Eletricidade</strong>: segurança em instalações e serviços em eletricidade; prontuários, capacitação e PT.</li>
+        <li><strong>NR 12 — Máquinas e Equipamentos</strong>: proteções, sistemas de segurança, manutenções e capacitação.</li>
+        <li><strong>NR 17 — Ergonomia</strong>: adaptação das condições de trabalho às características psicofisiológicas dos trabalhadores.</li>
+        <li><strong>NR 35 — Trabalho em Altura</strong>: análise de risco, PT, sistemas de ancoragem, treinamento.</li>
+      </ul>
+      <p class="muted">Outras NRs podem ser incluídas conforme o segmento e os riscos identificados.</p>
+    </div>
+  </section>
+
+  <section id="saude">
+    <div class="card">
+      <h2>Saúde mental no trabalho — enfoque da NR 01 (riscos psicossociais)</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Fatores psicossociais (exemplos)</h3>
+          <ul>
+            <li>Sobrecarga e prazos irrealistas</li>
+            <li>Baixa autonomia e controle sobre a tarefa</li>
+            <li>Assédio moral/sexual, discriminação e violência</li>
+            <li>Conflito de papéis, ambiguidade e comunicação deficiente</li>
+            <li>Jornadas extensas, trabalho noturno/turnos, trabalho remoto sem limites</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Práticas organizacionais recomendadas</h3>
+          <ul>
+            <li>Mapear fatores psicossociais no PGR e envolver a CIPAA</li>
+            <li>Política <em>antiviolência e antissédio</em> com canais de denúncia e proteção contra retaliação</li>
+            <li>Redesenhar demandas e ritmos; pausas e pausas ativas</li>
+            <li>Treinar lideranças para gestão saudável e comunicação não violenta</li>
+            <li>Oferecer apoio psicossocial (RAP, convênios, acolhimento) e ações de retorno ao trabalho</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Autocuidado para a pessoa colaboradora</h3>
+          <ul>
+            <li>Reconheça sinais (insônia, irritabilidade, isolamento) e busque ajuda</li>
+            <li>Estabeleça limites e pausas; organize a carga de trabalho</li>
+            <li>Fortaleça sua rede de apoio; pratique atividades prazerosas</li>
+            <li>Higiene do sono; atividade física e alimentação</li>
+            <li>Utilize os canais da empresa (CIPAA, SESMT, RH, canal de denúncias)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Referências essenciais</h3>
+          <ul>
+            <li>NR 01 (GRO/PGR) — portal oficial das NRs: <a target="_blank" href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao/seguranca-e-saude-no-trabalho/normas-regulamentadoras">gov.br/trabalho-e-emprego</a></li>
+            <li>NR 05 — CIPAA; NR 06 — EPI; NR 17 — Ergonomia</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="avatares">
+    <h2>Personagens — analise o contexto e equipe corretamente</h2>
+    <p class="muted">Selecione <em>apenas</em> os EPIs pertinentes. Há itens “pegadinha”.</p>
+
+    <div class="card">
+      <h3>1) Engenheiro de Obra (canteiro/ruído moderado, inspeções em altura com acesso restrito)</h3>
+      <div class="avatar-stage" id="stage1">👷</div>
+      <div class="epi-list" id="epi1"></div>
+      <button class="btn" onclick="verificarAvatar(1)">Verificar</button>
+      <div class="feedback" id="fb1"></div>
+    </div>
+
+    <div class="card">
+      <h3>2) Enfermeira (ambulatório, manejo de perfurocortantes e aerossóis)</h3>
+      <div class="avatar-stage" id="stage2">👩‍⚕️</div>
+      <div class="epi-list" id="epi2"></div>
+      <button class="btn" onclick="verificarAvatar(2)">Verificar</button>
+      <div class="feedback" id="fb2"></div>
+    </div>
+
+    <div class="card">
+      <h3>3) Técnico de TI (manutenção de racks, organização de cabos, longos períodos sentado)</h3>
+      <div class="avatar-stage" id="stage3">💻</div>
+      <div class="epi-list" id="epi3"></div>
+      <button class="btn" onclick="verificarAvatar(3)">Verificar</button>
+      <div class="feedback" id="fb3"></div>
+    </div>
+  </section>
+
+  <section id="cenarios">
+    <h2>Cenários — identifique os riscos</h2>
+
+    <div class="card">
+      <p><strong>Cena A:</strong> Um eletricista trabalha próximo a fios desencapados, em local úmido e com piso irregular.</p>
+      <div class="risk-list" id="scene1">
+        <label><input type="checkbox" value="choque"> Choque elétrico</label>
+        <label><input type="checkbox" value="queda"> Queda ao mesmo nível</label>
+        <label><input type="checkbox" value="biologico"> Risco biológico</label>
+        <label><input type="checkbox" value="umidade"> Umidade/ambiente molhado</label>
+      </div>
+      <button class="btn" onclick="verificarCenario(1)">Verificar</button>
+      <div class="feedback" id="fbScene1"></div>
+    </div>
+
+    <div class="card">
+      <p><strong>Cena B:</strong> Operador de empilhadeira em área com pedestres, corredores estreitos e iluminação reduzida.</p>
+      <div class="risk-list" id="scene2">
+        <label><input type="checkbox" value="atrop"> Atropelamento/colisão</label>
+        <label><input type="checkbox" value="ruido"> Ruído</label>
+        <label><input type="checkbox" value="quedaalt"> Queda em altura</label>
+        <label><input type="checkbox" value="visibilidade"> Baixa visibilidade</label>
+      </div>
+      <button class="btn" onclick="verificarCenario(2)">Verificar</button>
+      <div class="feedback" id="fbScene2"></div>
+    </div>
+
+    <div class="card">
+      <p><strong>Cena C:</strong> Escritório com alta demanda, metas agressivas, e comunicação hostil entre chefia e equipe.</p>
+      <div class="risk-list" id="scene3">
+        <label><input type="checkbox" value="psico"> Riscos psicossociais</label>
+        <label><input type="checkbox" value="ergonom"> Riscos ergonômicos</label>
+        <label><input type="checkbox" value="quim"> Risco químico</label>
+        <label><input type="checkbox" value="assedio"> Assédio moral</label>
+      </div>
+      <button class="btn" onclick="verificarCenario(3)">Verificar</button>
+      <div class="feedback" id="fbScene3"></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2>Quiz — 10 questões</h2>
+    <div id="quizWrap" class="card"></div>
+    <button class="btn" id="btnQuizVerificar">Verificar respostas</button>
+    <div id="fbQuiz" class="feedback"></div>
+  </section>
+
+  <section id="painel">
+    <div class="card">
+      <h2>Painel de Progresso — Perfil de Agente de SST</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Status e níveis</h3>
+          <p class="muted">Pontue em <em>Personagens</em>, <em>Cenários</em> e <em>Quiz</em>. Seu nível e status aparecem aqui e no certificado.</p>
+          <ul>
+            <li><strong>Nível 1 — Iniciante</strong>: 0–29 pts</li>
+            <li><strong>Nível 2 — Praticante</strong>: 30–59 pts</li>
+            <li><strong>Nível 3 — Agente</strong>: 60–89 pts</li>
+            <li><strong>Nível 4 — Especialista</strong>: 90–100 pts</li>
+          </ul>
+          <div class="progress" style="margin:.6rem 0"><span id="barPainel" style="width:0%"></span></div>
+          <div class="kpi">
+            <span class="pill">Pontuação: <strong id="ptsPainel">0</strong></span>
+            <span class="pill">Nível: <strong id="nivelPainel">1</strong></span>
+            <span class="pill">Status: <strong id="statusPainel">Iniciante</strong></span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Histórico de interações</h3>
+          <ul id="log"></ul>
+          <button class="btn secondary" id="resetBtn">Reiniciar experiência</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cert">
+    <h2>Certificado</h2>
+    <div class="card">
+      <form id="formCert" class="grid grid-2">
+        <div>
+          <label>Nome completo<br><input style="width:100%;padding:.6rem;border:1px solid #e5e7eb;border-radius:8px" type="text" id="nome" required></label>
+        </div>
+        <div>
+          <label>Estimativa de carga horária (h)<br><input style="width:100%;padding:.6rem;border:1px solid #e5e7eb;border-radius:8px" type="number" id="carga" min="1" value="4" required></label>
+        </div>
+        <div>
+          <button class="btn" type="submit">Gerar certificado (PDF)</button>
+        </div>
+        <div>
+          <button type="button" class="btn ghost" onclick="preencherConteudos()">Adicionar conteúdos aprendidos</button>
+        </div>
+      </form>
+      <div id="certOut" class="muted">O PDF incluirá: nome, data de emissão, status de agente, nível, pontuação, carga horária estimada, conteúdos e assinatura do criador <strong>Bruno reallyme</strong>.</div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2025 Jornada Segurança — Bruno Reallyme</footer>
+
+<!-- VLibras -->
+<div vw class="enabled"><div vw-access-button></div><div vw-plugin-wrapper></div></div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+<!-- jsPDF para gerar PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+// ===================== Navegação =====================
+const navBtns=[...document.querySelectorAll('nav button')];
+navBtns.forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(b.dataset.sec).classList.add('active');
+  navBtns.forEach(n=>n.classList.remove('active')); b.classList.add('active');
+}));
+
+// ===================== Estado/Progresso =====================
+const state = JSON.parse(localStorage.getItem('sstState')||'{}');
+Object.assign(state,{pts: state.pts||0, log: state.log||[], quizDone: state.quizDone||false});
+function save(){localStorage.setItem('sstState',JSON.stringify(state))}
+function addPts(n,desc){state.pts=Math.min(100, Math.max(0, state.pts + n)); if(desc){state.log.push(`${new Date().toLocaleString()} — ${desc} (${n>0?'+':''}${n} pts)`)} save(); renderHUD();}
+function clearAll(){localStorage.removeItem('sstState'); location.reload();}
+function renderHUD(){
+  const p=state.pts; const nivel = p<30?1:p<60?2:p<90?3:4; const status = ['Iniciante','Praticante','Agente','Especialista'][nivel-1];
+  document.getElementById('ptsTop').textContent=p; document.getElementById('nivelTop').textContent=nivel; document.getElementById('statusTxt').textContent=status;
+  document.getElementById('ptsPainel').textContent=p; document.getElementById('nivelPainel').textContent=nivel; document.getElementById('statusPainel').textContent=status;
+  const pct = p; document.getElementById('barTop').style.width=pct+'%'; document.getElementById('barPainel').style.width=pct+'%';
+  const ul=document.getElementById('log'); if(ul){ul.innerHTML = state.log.slice(-12).map(li=>`<li>${li}</li>`).join('')}
+}
+renderHUD();
+
+// Reset buttons
+const resetBtn=document.getElementById('resetBtn'); if(resetBtn) resetBtn.onclick=clearAll;
+const resetBtnTop=document.getElementById('resetBtnTop'); if(resetBtnTop) resetBtnTop.onclick=clearAll;
+
+// ===================== Personagens (EPIs) =====================
+const avatarEPIs={
+  1:{necessarios:['Capacete (CA)','Botina com biqueira','Óculos de segurança','Cinto paraquedista (acesso restrito)'], pegadinhas:['Avental químico','Respirador PFF3','Touca térmica','Capuz aluminizado']},
+  2:{necessarios:['Luvas de procedimento','Máscara (PFF2 ou cirúrgica conforme risco)','Óculos/Face shield','Avental impermeável'], pegadinhas:['Protetor auricular industrial','Capacete de obra','Cinto paraquedista','Respirador com cartucho orgânico']},
+  3:{necessarios:['Cadeira ergonômica ajustável','Apoio para pés','Óculos de descanso/anti-reflexo','Organizador de cabos'], pegadinhas:['Capacete de obra','Luva de raspa','Colete refletivo','Máscara PFF3']}
+};
+[1,2,3].forEach(i=>{
+  const list=document.getElementById('epi'+i);
+  const all=[...avatarEPIs[i].necessarios,...avatarEPIs[i].pegadinhas];
+  all.sort(()=>Math.random()-0.5).forEach(epi=>{
+    const btn=document.createElement('button');
+    btn.textContent=epi; btn.onclick=()=>btn.classList.toggle('selected');
+    list.appendChild(btn);
+  });
+});
+function verificarAvatar(i){
+  const selecionados=[...document.querySelectorAll('#epi'+i+' button.selected')].map(b=>b.textContent);
+  const corretos=avatarEPIs[i].necessarios; let acertos=0, fb="";
+  corretos.forEach(c=>{ if(selecionados.includes(c)){ fb+=`✅ ${c}: correto.<br>`; acertos++; } else { fb+=`❌ ${c}: faltou.<br>`; }});
+  selecionados.forEach(s=>{ if(!corretos.includes(s)) fb+=`❌ ${s}: desnecessário (pegadinha).<br>`; });
+  const out=document.getElementById('fb'+i); out.innerHTML=fb; out.className='feedback '+(acertos===corretos.length?'ok':'err');
+  const pts = acertos===corretos.length?10: acertos*2 - (selecionados.length - acertos);
+  addPts(Math.max(0, pts), `Personagem ${i}: seleção de EPIs`); beep(acertos===corretos.length?'ok':'err');
+}
+
+// ===================== Cenários =====================
+function verificarCenario(n){
+  const checked=[...document.querySelectorAll('#scene'+n+' input:checked')].map(c=>c.value);
+  let ok=false, pontos=0, fb="";
+  if(n===1){
+    ok = checked.includes('choque') && checked.includes('umidade') && !checked.includes('biologico');
+    fb += (checked.includes('choque')? '✅':'❌')+" Choque elétrico — risco real com fios expostos.<br>";
+    fb += (checked.includes('umidade')? '✅':'❌')+" Umidade — aumenta a severidade do choque.<br>";
+    fb += (!checked.includes('biologico')? '✅':'❌')+" Biológico — não aplicável.<br>";
+    fb += (checked.includes('queda')? '⚠️':'ℹ️')+" Queda ao mesmo nível — risco secundário pelo piso irregular.<br>";
+    pontos = (checked.includes('choque')?4:0) + (checked.includes('umidade')?3:0) + (!checked.includes('biologico')?3:0);
+  } else if(n===2){
+    const condA = checked.includes('atrop');
+    const condB = checked.includes('visibilidade');
+    const condC = !checked.includes('quedaalt');
+    fb += (condA? '✅':'❌')+" Atropelamento/colisão — risco crítico com pedestres.<br>";
+    fb += (checked.includes('ruido')? '✅':'⚠️')+" Ruído — pode existir, depende de medições.<br>";
+    fb += (condB? '✅':'❌')+" Baixa visibilidade — aumenta o risco.<br>";
+    fb += (condC? '✅':'❌')+" Queda em altura — não se aplica ao operador no solo.<br>";
+    ok = condA && condB && condC; pontos = (condA?4:0)+(condB?3:0)+(condC?3:0)+(checked.includes('ruido')?1:0);
+  } else if(n===3){
+    const a=checked.includes('psico'); const b=checked.includes('ergonom'); const c=!checked.includes('quim'); const d=checked.includes('assedio');
+    fb += (a? '✅':'❌')+" Riscos psicossociais — metas e hostilidade.<br>";
+    fb += (b? '✅':'⚠️')+" Ergonômicos — postura/tempo sentado.<br>";
+    fb += (c? '✅':'❌')+" Químico — não aplicável ao escritório.<br>";
+    fb += (d? '✅':'❌')+" Assédio moral — comunicação hostil reiterada.<br>";
+    ok=a && b && c && d; pontos=(a?3:0)+(b?2:0)+(c?3:0)+(d?2:0);
+  }
+  document.getElementById('fbScene'+n).innerHTML=fb; document.getElementById('fbScene'+n).className='feedback '+(ok?'ok':'err');
+  addPts(pontos, `Cenário ${n}: identificação de riscos`); beep(ok?'ok':'err');
+}
+
+// ===================== Quiz (10 questões) =====================
+const perguntas=[
+  {q:'Qual NR estabelece o GRO e o PGR?', a:['NR 01','NR 05','NR 06','NR 17'], c:0},
+  {q:'A CIPAA inclui a prevenção de…', a:['Apenas acidentes','Apenas riscos químicos','Assédio moral e sexual','Somente ergonomia'], c:2},
+  {q:'Qual NR trata especificamente de EPI?', a:['NR 06','NR 07','NR 10','NR 12'], c:0},
+  {q:'Exemplo de risco físico:', a:['Assédio','Ruído elevado','Ergonomia inadequada','Stress por metas'], c:1},
+  {q:'Na hierarquia de controles, EPIs são…', a:['Primeira escolha','Complementares, após medidas coletivas/engenharia','Desnecessários','Substituem o GRO'], c:1},
+  {q:'No escritório com cultura hostil e metas abusivas, destacam-se riscos…', a:['Químicos','Psicossociais','Biológicos','Elétricos'], c:1},
+  {q:'Bloqueio e Etiquetagem (LOTO) é fundamental para…', a:['Prevenir energização inesperada','Melhorar ergonomia','Controle de ruído','Uso de respiradores'], c:0},
+  {q:'Trabalho em altura é tratado por qual NR?', a:['NR 35','NR 10','NR 12','NR 01'], c:0},
+  {q:'Sobre o canal de denúncias, é correto dizer que deve ser…', a:['Informal e público','Confidencial, acessível e sem retaliação','Só para terceirizados','Sem prazos de resposta'], c:1},
+  {q:'PCMSO (NR 07) tem como objetivo…', a:['Controlar máquinas','Monitorar a saúde ocupacional','Definir EPIs','Normatizar eletricidade'], c:1}
+];
+const quizWrap=document.getElementById('quizWrap');
+function renderQuiz(){ quizWrap.innerHTML = perguntas.map((P,i)=>`<div class='card'><p><strong>${i+1}.</strong> ${P.q}</p>${P.a.map((alt,j)=>`<label><input type='radio' name='q${i}' value='${j}'> ${alt}</label>`).join('')}</div>`).join(''); }
+renderQuiz();
+
+document.getElementById('btnQuizVerificar').onclick=()=>{
+  let score=0, respondidas=0; perguntas.forEach((P,i)=>{ const sel=document.querySelector(`input[name='q${i}']:checked`); if(sel){ respondidas++; if(+sel.value===P.c) score++; }});
+  if(respondidas<perguntas.length){ alert('Responda todas as questões.'); return }
+  const pontos=score*4; // 10 questões x 4 = 40 pts máx
+  const ok=score>=8; document.getElementById('fbQuiz').textContent = `Você acertou ${score}/10. (+${pontos} pts)`; document.getElementById('fbQuiz').className='feedback '+(ok?'ok':'err');
+  if(!state.quizDone){ addPts(pontos,'Quiz concluído'); state.quizDone=true; save(); } else { addPts(0,'Quiz refeito (pontuação não acumulada)'); }
+  beep(ok?'ok':'err');
+};
+
+// ===================== Certificado (PDF) =====================
+function preencherConteudos(){
+  const base=[
+    'CIPAA: prevenção de acidentes e assédio',
+    'GRO/PGR e Hierarquia de Controles',
+    'Riscos físicos, químicos, biológicos, ergonômicos, de acidente e psicossociais',
+    'NRs: 01, 05, 06, 07, 09, 10, 12, 17, 35',
+    'Saúde mental: práticas organizacionais e autocuidado'
+  ];
+  alert('Conteúdos sugeridos:\n- '+base.join('\n- '));
+}
+
+const { jsPDF } = window.jspdf;
+const form=document.getElementById('formCert');
+form.addEventListener('submit',e=>{e.preventDefault();
+  const nome=document.getElementById('nome').value.trim();
+  const carga=document.getElementById('carga').value;
+  if(!nome){ alert('Informe o nome'); return }
+  const p=state.pts; const nivel = p<30?1:p<60?2:p<90?3:4; const status = ['Iniciante','Praticante','Agente','Especialista'][nivel-1];
+  const hoje=new Date(); const data = hoje.toLocaleDateString();
+  const doc=new jsPDF({unit:'pt',format:'a4'});
+  const w=doc.internal.pageSize.getWidth();
+  // Cabeçalho
+  doc.setFillColor(128,0,32); doc.rect(0,0,w,70,'F');
+  doc.setTextColor(255,255,255); doc.setFontSize(18); doc.text('Jornada de Segurança e Saúde no Trabalho', 40, 45);
+  doc.setTextColor(33,37,41);
+  doc.setFontSize(28); doc.text('CERTIFICADO', w/2, 130, {align:'center'});
+  doc.setFontSize(14);
+  const texto = `Certificamos que ${nome} concluiu a Jornada de SST (CIPAA, NRs, riscos e saúde mental), realizando atividades práticas e avaliação.`;
+  doc.text(texto, 60, 170, {maxWidth:w-120});
+  doc.setFontSize(12);
+  doc.text(`Data de emissão: ${data}`, 60, 210);
+  doc.text(`Pontuação: ${p} | Nível: ${nivel} | Status: ${status}`, 60, 230);
+  doc.text(`Carga horária estimada: ${carga} h`, 60, 250);
+  doc.text('Conteúdos:', 60, 280);
+  const conteudos=[
+    '• CIPAA: prevenção de acidentes e de assédio',
+    '• GRO/PGR e Hierarquia de Controles',
+    '• Categorias de riscos (incl. psicossociais)',
+    '• NRs (01, 05, 06, 07, 09, 10, 12, 17, 35)',
+    '• Saúde mental: práticas e autocuidado'
+  ];
+  doc.text(conteudos.join('\n'), 80, 300);
+  // Assinatura
+  doc.setFontSize(12);
+  doc.text('Assinatura:', 60, 460);
+  doc.setDrawColor(128,0,32); doc.line(130, 458, 380, 458);
+  doc.text('Bruno reallyme', 60, 476);
+  // Selo de status
+  doc.setFillColor(128,0,32); doc.circle(w-120, 150, 36, 'F');
+  doc.setTextColor(255,255,255); doc.setFontSize(13); doc.text(status, w-120, 154, {align:'center'});
+  // Rodapé
+  doc.setTextColor(117,117,117); doc.setFontSize(10); doc.text('© 2025 Jornada Segurança — Bruno Reallyme', 40, 820);
+  doc.save(`certificado-${nome.replace(/\s+/g,'_')}.pdf`);
+  document.getElementById('certOut').innerHTML=`<div class='card'><h3>Certificado gerado</h3><p>Arquivo baixado para o seu dispositivo.</p></div>`;
+  addPts(5,'Certificado emitido');
+});
+
+// ===================== Sons =====================
+function beep(type){ try{ const ctx=new (window.AudioContext||window.webkitAudioContext)(); const o=ctx.createOscillator(); const g=ctx.createGain(); o.connect(g).connect(ctx.destination); if(type==='ok'){o.frequency.value=700;o.type='sine'} else {o.frequency.value=160;o.type='sawtooth'} g.gain.setValueAtTime(.25,ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.22); o.start(); o.stop(ctx.currentTime+.22);}catch(e){} }
+
+// ===================== Acessibilidade =====================
+const body=document.body;
+const btnFontePlus = document.getElementById('btnFonte+');
+const btnFonteMinus = document.getElementById('btnFonte-');
+const btnDislexia = document.getElementById('btnDislexia');
+const btnContraste = document.getElementById('btnContraste');
+
+btnFontePlus.onclick=()=>{let f=parseFloat(getComputedStyle(body).fontSize);body.style.fontSize=(f+2)+"px"}
+btnFonteMinus.onclick=()=>{let f=parseFloat(getComputedStyle(body).fontSize);body.style.fontSize=(f-2)+"px"}
+btnDislexia.onclick=()=>body.classList.toggle('dislexia');
+btnContraste.onclick=()=>body.classList.toggle('contraste');
+
+// ===================== TTS =====================
+const synth=window.speechSynthesis;const vozSelect=document.getElementById('vozSelect'); const btnLer=document.getElementById('btnLer');
+function carregarVozes(){ vozSelect.innerHTML=''; const vs=synth.getVoices().filter(v=>v.lang.startsWith('pt')); vs.forEach(v=>{ const opt=document.createElement('option'); opt.value=v.name; opt.textContent=v.name; vozSelect.appendChild(opt); }); }
+carregarVozes(); if(speechSynthesis.onvoiceschanged!==undefined){ speechSynthesis.onvoiceschanged=carregarVozes }
+btnLer.onclick=()=>{ const sec=document.querySelector('section.active'); const u=new SpeechSynthesisUtterance(sec.innerText); u.lang='pt-BR'; const v=synth.getVoices().find(vo=>vo.name===vozSelect.value); if(v)u.voice=v; synth.speak(u); }
+</script>
+</body>
+</html>
